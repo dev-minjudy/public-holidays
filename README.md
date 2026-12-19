@@ -1,11 +1,13 @@
-# jlog-holidays
+# public-holidays
 
-**대한민국 공휴일 JSON 파일**입니다. 원래 공휴일과 대체공휴일·임시공휴일·선거일을 모두 담고, 매일 한 번 한국천문연구원 특일정보 API에서 자동으로 갱신해 GitHub Pages로 공개합니다. 인증키 없이 누구나 파일을 받아 쓸 수 있습니다.
+**공휴일 JSON 파일**입니다. 지금은 **대한민국(`kr`)**을 제공하며, 다른 나라는 나라 코드 폴더로 추가할 예정입니다.
+
+대한민국 자료는 원래 공휴일과 대체공휴일·임시공휴일·선거일을 모두 담고, 매일 한 번 한국천문연구원 특일정보 API에서 자동으로 갱신해 GitHub Pages로 공개합니다. 인증키 없이 누구나 파일을 받아 쓸 수 있습니다.
 
 ## 파일 주소
 
 ```
-https://dev-minjudy.github.io/jlog-holidays/kr/<연도>.json
+https://dev-minjudy.github.io/public-holidays/kr/<연도>.json
 ```
 
 - 예: `kr/2027.json`
