@@ -1,8 +1,8 @@
 {
   "country": "KR",
   "year": 2026,
-  "updatedAt": "2026-12-19T07:28:32.495Z",
-  "source": "한국천문연구원 특일정보 API 응답 사본(github.com/hyunbinseo/open-data)으로 작성, holidays-kr과 대조",
+  "updatedAt": "2026-12-19T07:49:42.044Z",
+  "source": "한국천문연구원 특일정보 API (공공데이터포털)",
   "holidays": [
     {
       "date": "2026-01-01",
