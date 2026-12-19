@@ -1,0 +1,57 @@
+# 매일 한 번(한국 시간 06:00) + 수동 실행: 공휴일 파일을 갱신하고, 바뀌었으면 커밋한 뒤 GitHub Pages에 배포한다.
+name: update-holidays
+
+on:
+  schedule:
+    - cron: '0 21 * * *' # UTC 21:00 = 한국 06:00
+  workflow_dispatch:
+  push:
+    branches: [main] # 파일을 손으로 고쳐 올렸을 때도 배포
+
+permissions:
+  contents: write # 바뀐 파일 커밋
+  pages: write
+  id-token: write
+
+concurrency:
+  group: update-holidays
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: 자체 점검
+        run: node scripts/update-kr.test.mjs
+
+      # 손으로 올린 push 때는 API를 부르지 않고 그대로 배포만 한다
+      - name: 천문연 API에서 받아 파일 갱신
+        if: github.event_name != 'push'
+        env:
+          KASI_API_KEY: ${{ secrets.KASI_API_KEY }}
+        run: node scripts/update-kr.mjs
+
+      - name: 바뀐 경우에만 커밋
+        if: github.event_name != 'push'
+        run: |
+          git add kr
+          if git diff --cached --quiet; then echo "변경 없음"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "data: 한국 공휴일 갱신"
+          git push
+
+      # GITHUB_TOKEN으로 한 push는 Pages 빌드를 일으키지 않으므로 여기서 직접 배포한다
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: .
+      - id: deploy
+        uses: actions/deploy-pages@v5
